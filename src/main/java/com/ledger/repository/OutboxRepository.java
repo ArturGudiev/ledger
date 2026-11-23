@@ -14,14 +14,18 @@ import com.ledger.model.OutboxEvent.Status;
 
 public interface OutboxRepository extends JpaRepository<OutboxEvent, Long> {
     
-    @Query("""
-        select e from OutboxEvent e
-        where e.status = com.ledger.model.OutboxEvent.Status.PENDING
-          and e.availableAt <= :availableAt
-        order by e.id
-        limit :batchSize
-        for update skip locked
-        """)
+    @Query(
+        value = """
+            select *
+            from outbox_events
+            where status = 'PENDING'
+              and available_at <= :availableAt
+            order by id
+            limit :batchSize
+            for update skip locked
+            """,
+        nativeQuery = true
+    )
     List<OutboxEvent> lockNextBatch(@Param("availableAt") Instant availableAt,
     	    @Param("batchSize") int batchSize);
 
