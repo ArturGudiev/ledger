@@ -36,7 +36,7 @@ public class OutboxEvent {
   private String eventType;
 
   @JdbcTypeCode(SqlTypes.JSON)
-  @Column(nullable = false, columnDefinition = "jsonb")
+  @Column(nullable = false)
   private String payload;
 
   @Enumerated(EnumType.STRING)
